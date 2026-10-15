@@ -1,0 +1,19 @@
+# utilities 
+numpy
+pandas
+
+# Face recognition
+scikit-learn # the use of svc to imeges are classifier
+dlib-bin # the use of imege face detection
+
+git+https://github.com/ageitgey/face_recognition_models # use embeding ok 
+Setuptools<70.0.0
+
+# Database 
+Supabase
+bcrypt # provided of hashing method ok
+
+segno # use qrcode generation
+pillow # use for image preprocessing  
+
+streamlit # use for web app
