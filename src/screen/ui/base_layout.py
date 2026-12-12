@@ -1,120 +1,139 @@
-import streamlit as st 
+
+import streamlit as st
+
 
 def style_background_home():
-    st.markdown(""" 
-       <style>
+    st.markdown("""
+        <style>
+            .stApp {
+                background: #5865F2 !important;
+            }
 
-                .stApp {
-                   background: #5865F2 !important;
-                }
-
-                .stApp div[data-testid="stColumn"]{
-                   background-color: #E0E3FF !important;
-                   padding:2.5rem !important;
-                   border-radius: 5rem !important;
-                   }
-               
-        </style>    
+            .stApp div[data-testid="stColumn"] {
+                background-color: #E0E3FF !important;
+                padding: 2.5rem !important;
+                border-radius: 5rem !important;
+            }
+        </style>
+    """, unsafe_allow_html=True)
 
 
-""",unsafe_allow_html=True)
-    
 def style_background_dashboard():
-    st.markdown(""" 
-       <style>
-
-                .stApp {
-                   background: #E0E3FF !important;
-               
-                }
-
-
-       </style>    
-
-
-""",unsafe_allow_html=True)
-
-
-
+    st.markdown("""
+        <style>
+            .stApp {
+                background: #E0E3FF !important;
+            }
+        </style>
+    """, unsafe_allow_html=True)
 
 
 def style_base_layout():
-    st.markdown(""" 
+    st.markdown("""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=Outfit:wght@100..900&display=swap');       
-                
-                
-            /* hide top of streamlit */
-       
-                #MainMenu,footer,header{
-                    visibility:hidden;
-                   }
+            @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap');
+            @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 
-                .block-container {
-                    padding-top:1.5rem !important;
+            /* Hide Streamlit header */
+            #MainMenu, footer, header {
+            #    visibility: hidden;
+            #}
 
-                    }
+            #.block-container {
+             #   padding-top: 1.5rem !important;
+            #}
 
-                h1 {
-                   font-family: 'Climate Crisis', sans-serif !important;
-                   font-size: 3.5rem !important;
-                   line-height:0.9 !important;
-                   margin-bottom:0rem !important;
-                }
+            h1 {
+                font-family: 'Climate Crisis', sans-serif !important;
+                font-size: 3.5rem !important;
+                line-height: 0.9 !important;
+                margin-bottom: 0rem !important;
+            }
 
-                h2{
-                    font-family: 'Climate Crisis', sans-serif !important;
-                    font-size: 2rem !important;
-                    line-height:0.9 !important;
-                    color:#2C2D2D !important;
-                    margin-bottom:0rem !important;
-                }
+            h2 {
+                font-family: 'Climate Crisis', sans-serif !important;
+                font-size: 2rem !important;
+                line-height: 0.9 !important;
+                color: #2C2D2D !important;
+                margin-bottom: 0rem !important;
+            }
 
-                h3,h4,p{
-                   font-family: 'Outfit',sans_serif;
-                 }
+            h3, h4, p {
+                font-family: 'Outfit', sans-serif !important;
+            }
 
-                 button{
+            /* Buttons */
+            button {
+                border-radius: 1.5rem !important;
+                background: #5865F2 !important;
+                color: white !important;
+                padding: 10px 20px !important;
+                border: none !important;
+                transition: transform 0.25s ease-in-out !important;
+            }
 
-                    border-radius:1.5rem !important;
-                    background: #5865F2 !important;
-                    color: white !important;
-                    padding:10px 20px !important;
-                    border: none !important;
-                    transition: transform transform 0.25s ease-in-out !important;
-                                 
-                }
+            button[kind="secondary"] {
+                border-radius: 1.5rem !important;
+                background: #EB459E !important;
+                color: white !important;
+                padding: 10px 20px !important;
+                border: none !important;
+            }
 
-                button[kind="secondary"]{
+            button[kind="tertiary"] {
+                background: #000000 !important;
+                color: white !important;
+            }
 
-                   border-radius:1.5rem !important;
-                   background: #EB459E !important;
-                   color: white !important;
-                   padding:10px 20px !important;
-                   border: none !important;
-                   transition: transform 0.25s ease-in-out !important;
-                
-                }
+            button:hover {
+                transform: scale(1.05);
+            }
 
-                button[kind="tertiary"]{
+            /* Input boxes: white background, black text */
+            div[data-baseweb="input"] {
+                background-color: white !important;
+                border: 1px solid #5865F2 !important;
+                border-radius: 0.5rem !important;
+            }
 
-                    border-radius:1.5rem !important;
-                    background:#000000 !important;
-                    color: white !important;
-                    padding:10px 20px !important;
-                    border: none !important;
-                    transition: transform 0.25s ease-in-out !important;
-                                
-                }
+            div[data-baseweb="input"] input {
+                background-color: white !important;
+                color: black !important;
+                -webkit-text-fill-color: black !important;
+            }
 
-                button:hover{
-                    transform:scale(1.05)
-                }
+            /* Text area */
+            div[data-baseweb="textarea"] {
+                background-color: white !important;
+            }
 
-                
-       
-       
-              </style>    
+            div[data-baseweb="textarea"] textarea {
+                color: black !important;
+                -webkit-text-fill-color: black !important;
+            }
 
-""",unsafe_allow_html=True)
+            /* Placeholder */
+            input::placeholder,
+            textarea::placeholder {
+                color: #777777 !important;
+                -webkit-text-fill-color: #777777 !important;
+            }
+
+            /* Input labels */
+            div[data-testid="stTextInput"] label {
+                color: #2C2D2D !important;
+            }
+
+            /* Divider color */
+            [data-testid="stDivider"] {
+            background-color: black !important;
+             border-color: black !important;
+            }
+
+            hr {
+               border-color: black !important;
+               border-top: 1px solid black !important;
+            }
+
+        </style>
+    """, unsafe_allow_html=True)
