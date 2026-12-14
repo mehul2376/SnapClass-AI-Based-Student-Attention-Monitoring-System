@@ -17,3 +17,6 @@ segno # use qrcode generation
 pillow # use for image preprocessing  
 
 streamlit # use for web app
+
+librosa # use for audio prepro.
+resemblyzer # the edits the file 
