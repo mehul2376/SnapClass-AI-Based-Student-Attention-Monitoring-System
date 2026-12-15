@@ -1,6 +1,9 @@
 import streamlit as st
 
-from src.screen.pipelines.voice_pipeline import process_bulk_audio
+from src.screen.pipelines.voice_pipeline import (
+    AudioProcessingError,
+    process_bulk_audio,
+)
 
 from src.screen.database.config import supabase
 
@@ -19,6 +22,16 @@ def voice_attendance_dialog(selected_subject_id):
     audio_data = st.audio_input("Record classroom audio")
 
     if st.button('Analyze Audio', width='stretch', type='primary'):
+        st.session_state.voice_attendance_results = None
+        if audio_data is None:
+            st.warning('Record classroom audio before running the analysis.')
+            return
+
+        audio_bytes = audio_data.getvalue()
+        if not audio_bytes:
+            st.warning('The audio recording is empty. Please record it again.')
+            return
+
         with st.spinner('Prcessing Audio data'):
             enrolled_res = supabase.table('subject_students').select("*, students(*)").eq('subject_id',selected_subject_id ).execute()
             enrolled_students = enrolled_res.data
@@ -34,10 +47,12 @@ def voice_attendance_dialog(selected_subject_id):
             if not candidates_dict:
                 st.error('No enrolled students have voice profiles registerd')
                 return
-            
-            audio_bytes = audio_data.read()
 
-            detected_scores = process_bulk_audio(audio_bytes, candidates_dict)
+            try:
+                detected_scores = process_bulk_audio(audio_bytes, candidates_dict)
+            except AudioProcessingError as error:
+                st.error(str(error))
+                return
 
             results, attendance_to_log  = [], []
 

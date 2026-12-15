@@ -315,6 +315,66 @@ def style_base_layout():
                 border-radius: 14px;
             }
 
+            body:has(.dashboard-brand) h1,
+            body:has(.dashboard-brand) h2,
+            body:has(.dashboard-brand) h3,
+            body:has(.dashboard-brand) h4 {
+                color: var(--snap-text);
+            }
+
+            body:has(.dashboard-brand) [data-testid="stTextInput"] label,
+            body:has(.dashboard-brand) [data-testid="stTextArea"] label,
+            body:has(.dashboard-brand) [data-testid="stSelectbox"] label,
+            body:has(.dashboard-brand) [data-testid="stFileUploader"] label,
+            body:has(.dashboard-brand) [data-testid="stCameraInput"] label,
+            body:has(.dashboard-brand) [data-testid="stAudioInput"] label {
+                color: var(--snap-text);
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+
+            body:has(.dashboard-brand) input::placeholder,
+            body:has(.dashboard-brand) textarea::placeholder {
+                color: #94a3b8;
+                opacity: 1;
+            }
+
+            body:has(.dashboard-brand) [data-testid="stMetric"] {
+                min-height: 5.5rem;
+                padding: 0.25rem 0.15rem;
+            }
+
+            body:has(.dashboard-brand) [data-testid="stMetricLabel"] {
+                color: var(--snap-muted);
+                font-size: 0.82rem;
+                font-weight: 600;
+            }
+
+            body:has(.dashboard-brand) [data-testid="stMetricValue"] {
+                color: var(--snap-text);
+                font-size: clamp(1.45rem, 3vw, 2rem);
+                font-weight: 750;
+            }
+
+            body:has(.dashboard-brand) [data-testid="stDataFrame"],
+            body:has(.dashboard-brand) [data-testid="stTable"] {
+                border-color: var(--snap-border);
+                background: #ffffff;
+            }
+
+            body:has(.dashboard-brand) [data-testid="stAlert"] {
+                color: var(--snap-text);
+                background: #ffffff;
+            }
+
+            body:has(.dashboard-brand) [data-testid="stFileUploader"],
+            body:has(.dashboard-brand) [data-testid="stCameraInput"],
+            body:has(.dashboard-brand) [data-testid="stAudioInput"] {
+                border: 1px solid var(--snap-border);
+                background: #ffffff;
+                padding: 0.5rem;
+            }
+
             div[data-testid="stFileUploader"],
             div[data-testid="stCameraInput"],
             div[data-testid="stAudioInput"] {

@@ -10,7 +10,11 @@ from src.screen.components.footer import footer_dashboard
 from src.screen.components.header import header_dashboard
 from PIL import Image
 import numpy as np
-from src.screen.pipelines.face_pipeline import predict_attendance, get_face_embeddings, train_classifier
+from src.screen.pipelines.face_pipeline import (
+    get_face_embeddings,
+    predict_attendance,
+    train_classifier,
+)
 import pandas as pd
 
 from src.screen.database.db import (
@@ -19,7 +23,10 @@ from src.screen.database.db import (
     get_student_attendance,
     get_student_subjects,
 )
-from src.screen.pipelines.voice_pipeline import get_voice_embedding
+from src.screen.pipelines.voice_pipeline import (
+    AudioProcessingError,
+    get_voice_embedding,
+)
 from src.screen.components.dialog_enroll import enroll_dialog
 
 
@@ -159,10 +166,14 @@ def student_screen():
     photo_source = st.camera_input("Position your face in the center")
 
     if photo_source is not None:
-        image = np.array(Image.open(photo_source))
+        image = np.array(Image.open(photo_source).convert('RGB'))
 
         with st.spinner("AI is scanning"):
-            detected, all_ids, num_faces = predict_attendance(image)
+            try:
+                detected, all_ids, num_faces = predict_attendance(image)
+            except ValueError as error:
+                st.error(f"Face recognition could not continue: {error}")
+                return
 
             if num_faces == 0:
                 st.warning('Face not found')
@@ -225,7 +236,7 @@ def student_screen():
                 else:
                     with st.spinner('Creating profile...'):
 
-                        img = np.array(Image.open(photo_source))
+                        img = np.array(Image.open(photo_source).convert('RGB'))
 
                         encodings = get_face_embeddings(img)
 
@@ -235,7 +246,12 @@ def student_screen():
                             voice_emb = None
 
                             if audio_data is not None:
-                                voice_emb = get_voice_embedding(audio_data.read())
+                                try:
+                                    voice_emb = get_voice_embedding(audio_data.getvalue())
+                                except AudioProcessingError as error:
+                                    st.warning(
+                                        f"Voice enrollment was skipped: {error}"
+                                    )
 
                             response_data = create_student(
                                 new_name,

@@ -25,6 +25,13 @@ def load_dlib_models():
 
 
 def get_face_embeddings(image_np):
+    image_np = np.asarray(image_np)
+    if image_np.ndim != 3 or image_np.shape[2] != 3:
+        raise ValueError("Face analysis expects a three-channel RGB image.")
+    if image_np.dtype != np.uint8:
+        raise ValueError("Face analysis expects an 8-bit RGB image.")
+    image_np = np.ascontiguousarray(image_np)
+
     detector, sp, facerec = load_dlib_models()
 
     faces = detector(image_np,1)
@@ -54,24 +61,42 @@ def get_trained_model():
 
     for student in student_dp:
         embedding = student.get("face_embedding")
-        if embedding:
-            x.append(np.array(embedding))
-            y.append(student.get("student_id"))
+        if embedding is None:
+            continue
+
+        try:
+            if len(embedding) == 0:
+                continue
+            embedding = np.asarray(embedding, dtype=np.float64)
+        except (TypeError, ValueError) as error:
+            raise ValueError(
+                f"Student {student.get('student_id')} has an invalid face profile."
+            ) from error
+
+        if embedding.ndim != 1 or embedding.size != 128 or not np.isfinite(embedding).all():
+            raise ValueError(
+                f"Student {student.get('student_id')} has an invalid face profile. "
+                "Please register their face again."
+            )
+
+        student_id = student.get("student_id")
+        if student_id is None:
+            raise ValueError("A face profile is missing its student ID.")
+
+        x.append(embedding)
+        y.append(int(student_id))
 
     if len(x) == 0:
         return None
 
-    clf = SVC(kernel = 'linear', probability=True,class_weight='balanced')
+    clf = None
+    if len(set(y)) > 1:
+        clf = SVC(kernel='linear', class_weight='balanced')
+        clf.fit(x, y)
 
-    try:
-        clf.fit(x,y)
-
-    except ValueError as e:
-        pass
-
-    return {"clf":clf,"x":x,"y":y}
+    return {"clf": clf, "x": x, "y": y}
 def train_classifier():
-    st.cache_resource.clear()
+    get_trained_model.clear()
     model_data = get_trained_model()
     return bool(model_data)
 
@@ -92,14 +117,19 @@ def predict_attendance(class_image_np):
     all_students = sorted(list(set(y_train)))
 
     for encoding in encodings:
-        if  len(all_students) >= 2:
-            predicted_id  = int(clf.predict([encoding])[0])
+        if len(all_students) >= 2:
+            predicted_id = int(clf.predict([encoding])[0])
         else:
             predicted_id = int(all_students[0])
 
-        student_embedding = x_train[y_train.index(predicted_id)]
-
-        best_match_score = np.linalg.norm(student_embedding - encoding)
+        student_embeddings = [
+            sample for sample, student_id in zip(x_train, y_train)
+            if student_id == predicted_id
+        ]
+        best_match_score = min(
+            np.linalg.norm(student_embedding - encoding)
+            for student_embedding in student_embeddings
+        )
 
         resemblance_threshold = 0.6
 
